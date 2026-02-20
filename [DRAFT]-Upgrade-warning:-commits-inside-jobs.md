@@ -1,0 +1,46 @@
+# Commits during execution of a job
+
+## TL;DR
+
+Commits during the execution of a job are now forbidden, because they may provoke double-execution of the same job. A new option on the Job Function can be enabled to allow commits, by opening a new transaction, meaning it requires a additional connection to the database.
+
+## Explanation
+
+A long standing issue in the job queue has been that a worker getting hard killed while processing a job would leave a job stuck in a started state. This issue has been solved in todo: add versions ([#716](https://github.com/OCA/queue/pull/716)). When a worker starts a job, it acquires a lock on a record in a `queue_job_lock` table. The jobrunner skips jobs as long as they are locked. If the worker crashes, the lock is released so the jobrunner can reset the status and run it again.
+
+If, during its execution, a job commits the transaction, it releases immediately this lock. The jobrunner may reset and restart the job, while the first run is still ongoing.
+
+Since todo: add versions ([#880](https://github.com/OCA/queue/pull/880)), commits in jobs are forbidden, considering that double execution can have severe side effects in some cases, and that in most cases, jobs do not need to commit.
+
+In some cases though, a commit may still be necessary. The connector addon for instance commits directly after having created a record on a external system, to ensure we do not lose the external ID and create it twice in case of error. The "Scheduled Actions as Queue Jobs" addon may run a batch and have intermediate commits.
+For these special cases, a new option ([#899](https://github.com/OCA/queue/pull/899)) can be enabled on the Job Function, which allow to commit inside of the job. It is important to understand what it does under the hood: it runs the whole job's method inside a new transaction. Which means that every time a worker starts a job, it will open two database connections: one for handling the job's status and the lock and a second one to isolate the job's execution. Do not enable this option if not needed.
+
+## What should you do?
+
+If you are below versions:
+
+TODO: add versions
+
+You are not using the new dead job requeuer. You may want to upgrade to benefit from it though, but otherwise you do not have any action to take.
+
+If you are using versions:
+
+TODO: add versions
+
+The dead job requeuer is enabled and commits are forbidden in every cases.
+If you have jobs with the following error
+
+> Commit is forbidden in queue jobs. If the current job is a cron running as queue job, modify it to run as a normal cron.
+
+You have several choices, depending on your situation:
+
+* If the job is a cron (with "Scheduled Actions as Queue Jobs"), modify it to run as a normal cron
+* If the commit is actually not necessary in the job, remove it
+* Upgrade to version (todo)
+
+When upgrading to version TODO:
+
+Monitor your jobs closely
+
+* If you do have any errors due to commits, you should have nothing to do
+* If you do have errors, and the commits cannot be removed from the code of the jobs, enable the option of the Job Function only for the concerned job
