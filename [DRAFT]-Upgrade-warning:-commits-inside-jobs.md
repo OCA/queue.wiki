@@ -7,7 +7,7 @@ Commits during the execution of a job are now forbidden, because they may provok
 ## Explanation
 
 
-A long standing issue in the job queue has been that a worker getting hard killed while processing a job would leave a job stuck in a started state. This issue has been solved in versions 16.0.2.10.0, 17.0.1.2.0, 18.0.2.0.0, 19.0.1.0.0 ([#716](https://github.com/OCA/queue/pull/716)). When a worker starts a job, it acquires a lock on a record in a `queue_job_lock` table. The jobrunner skips jobs as long as they are locked. If the worker crashes, the lock is released so the jobrunner can reset the status and run it again.
+A long standing issue in the job queue has been that a worker getting hard killed while processing a job would leave a job stuck in a started state. This issue has been solved in versions 16.0.2.10.0, 17.0.1.2.0, 18.0.2.0.0, 19.0.1.0.0 ([#716](https://github.com/OCA/queue/pull/716)). When a worker starts a job, it acquires a lock on a record in a `queue_job_lock` table. The jobrunner skips jobs as long as they are locked. If the worker crashes, the lock is released so the jobrunner can reset the status and restart the aborted job.
 
 If, during its execution, a job commits the transaction, it releases immediately this lock. The jobrunner may reset and restart the job, while the first run is still ongoing.
 
