@@ -17,17 +17,29 @@ For these special cases, a new option ([#899](https://github.com/OCA/queue/pull/
 
 ## What should you do?
 
-If you are below versions:
+### Job requeuer
 
-TODO: add versions
+The job requeuer has been added in:
 
-You are not using the new dead job requeuer. You may want to upgrade to benefit from it though, but otherwise you do not have any action to take.
+* 16.0.2.10.0
+* 17.0.1.2.0
+* 18.0.2.0.0
+* 19.0.1.0.0
 
-If you are using versions:
+If your installed addon version is below, you are not using the new dead job requeuer. You may want to upgrade to benefit from it though, but otherwise you do not have any action to take.
 
-TODO: add versions
+### Protection against double-execution
 
-The dead job requeuer is enabled and commits are forbidden in every cases.
+The protection that forbids commits has been added in versions:
+
+* 16.0.2.13.2
+* 17.0: unreleased
+* 18.0.2.1.0
+* 19.0.1.1.0
+
+If your installed addon version is between the introduction of the job requeuer and these, it means you have no protection against double-execution, it is advised to upgrade as soon as possible.
+For version 17.0, the protection has not been released yet, it will be soon.
+
 If you have jobs with the following error
 
 > Commit is forbidden in queue jobs. If the current job is a cron running as queue job, modify it to run as a normal cron.
@@ -36,9 +48,16 @@ You have several choices, depending on your situation:
 
 * If the job is a cron (with "Scheduled Actions as Queue Jobs"), modify it to run as a normal cron
 * If the commit is actually not necessary in the job, remove it
-* Upgrade to version (todo)
+* Upgrade to the latest version (to be released, work in progress in [#899](https://github.com/OCA/queue/pull/899))
 
-When upgrading to version TODO:
+### New allow commit option
+
+The new option to allow commit on a job function basis has been added in
+
+* 16.0: unreleased
+* 17.0: unreleased
+* 18.0: unreleased
+* 19.0: unreleased
 
 Monitor your jobs closely
 
