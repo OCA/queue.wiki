@@ -6,11 +6,12 @@ Commits during the execution of a job are now forbidden, because they may provok
 
 ## Explanation
 
-A long standing issue in the job queue has been that a worker getting hard killed while processing a job would leave a job stuck in a started state. This issue has been solved in todo: add versions ([#716](https://github.com/OCA/queue/pull/716)). When a worker starts a job, it acquires a lock on a record in a `queue_job_lock` table. The jobrunner skips jobs as long as they are locked. If the worker crashes, the lock is released so the jobrunner can reset the status and run it again.
+
+A long standing issue in the job queue has been that a worker getting hard killed while processing a job would leave a job stuck in a started state. This issue has been solved in versions 16.0.2.10.0, 17.0.1.2.0, 18.0.2.0.0, 19.0.1.0.0 ([#716](https://github.com/OCA/queue/pull/716)). When a worker starts a job, it acquires a lock on a record in a `queue_job_lock` table. The jobrunner skips jobs as long as they are locked. If the worker crashes, the lock is released so the jobrunner can reset the status and run it again.
 
 If, during its execution, a job commits the transaction, it releases immediately this lock. The jobrunner may reset and restart the job, while the first run is still ongoing.
 
-Since todo: add versions ([#880](https://github.com/OCA/queue/pull/880)), commits in jobs are forbidden, considering that double execution can have severe side effects in some cases, and that in most cases, jobs do not need to commit.
+Since versions 16.0.2.13.2, 18.0.2.1.0, 19.0.1.1.0 ([#880](https://github.com/OCA/queue/pull/880)), commits in jobs are forbidden, considering that double execution can have severe side effects in some cases, and that in most cases, jobs do not need to commit. See also the discussion on [#889](https://github.com/OCA/queue/issues/889)
 
 In some cases though, a commit may still be necessary. The connector addon for instance commits directly after having created a record on a external system, to ensure we do not lose the external ID and create it twice in case of error. The "Scheduled Actions as Queue Jobs" addon may run a batch and have intermediate commits.
 For these special cases, a new option ([#899](https://github.com/OCA/queue/pull/899)) can be enabled on the Job Function, which allow to commit inside of the job. It is important to understand what it does under the hood: it runs the whole job's method inside a new transaction. Which means that every time a worker starts a job, it will open two database connections: one for handling the job's status and the lock and a second one to isolate the job's execution. Do not enable this option if not needed.
