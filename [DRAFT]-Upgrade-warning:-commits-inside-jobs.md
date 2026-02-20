@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-Commits during the execution of a job are now forbidden, because they may provoke double-execution of the same job. A new option on the Job Function can be enabled to allow commits, by opening a new transaction, meaning it requires a additional connection to the database.
+Commits during the execution of a job are now forbidden, because they may provoke double-execution of the same job. An the latest versions, a new option on the Job Function can be enabled to allow commits, by opening a new transaction, meaning it requires a additional connection to the database.
 
 ## Explanation
 
