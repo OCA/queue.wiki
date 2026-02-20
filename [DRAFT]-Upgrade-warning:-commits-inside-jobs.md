@@ -39,7 +39,7 @@ The protection that forbids commits has been added in versions:
 * 19.0.1.1.0
 
 If your installed addon version is between the introduction of the job requeuer and these, it means you have no protection against double-execution, it is advised to upgrade as soon as possible.
-For version 17.0, the protection has not been released yet, it will be soon.
+For version 17.0, the protection has not been released yet, it will be soon alongside the new "allow commit" option.
 
 If you have jobs with the following error
 
