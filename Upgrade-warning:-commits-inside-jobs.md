@@ -57,7 +57,7 @@ The new option to allow commit on a job function basis has been added in
 
 * 16.0: unreleased
 * 17.0: unreleased
-* 18.0: unreleased
+* 18.0: 18.0.3.0.0
 * 19.0: unreleased
 
 Monitor your jobs closely
