@@ -55,10 +55,10 @@ You have several choices, depending on your situation:
 
 The new option to allow commit on a job function basis has been added in
 
-* 16.0: unreleased
-* 17.0: unreleased
+* 16.0: 16.0.3.0.0
+* 17.0: unreleased (need testing/review: https://github.com/OCA/queue/pull/915)
 * 18.0: 18.0.3.0.0
-* 19.0: unreleased
+* 19.0: 19.0.2.0.0
 
 Monitor your jobs closely
 
